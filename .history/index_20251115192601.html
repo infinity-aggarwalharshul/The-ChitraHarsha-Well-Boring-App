@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The ChitraHarshaVPK Ventures - Jalamārga</title>
+    <!-- cspell:ignore Jalamārga -->
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Load Lucide icons -->
+    <script src="https://unpkg.com/lucide-element@latest"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              "brand-blue": "#00aaff",
+              "brand-green": "#00cc88",
+            },
+            boxShadow: {
+              "glow-blue": "0 0 15px 5px rgba(0, 170, 255, 0.3)",
+              "glow-green": "0 0 15px 5px rgba(0, 204, 136, 0.3)",
+            },
+            animation: {
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "slide-in": "slideIn 0.5s ease-out forwards",
+            },
+            keyframes: {
+              slideIn: {
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0e1a; /* Dark blue-black background */
+        color: #e0e0e0;
+      }
+      .glassmorphic {
+        background: rgba(10, 20, 40, 0.6);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .nav-link {
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #d1d5db;
+        transition: all 0.3s;
+      }
+      .nav-link:hover {
+        background-color: #374151;
+        color: white;
+      }
+      .btn {
+        padding: 0.5rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s;
+      }
+      .btn-primary {
+        background-color: #00aaff;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .btn-primary:hover {
+        background-color: #2563eb;
+        box-shadow: 0 0 15px 5px rgba(0, 170, 255, 0.3);
+      }
+      .btn-secondary {
+        background-color: #4b5563;
+      }
+      .btn-secondary:hover {
+        background-color: #6b7280;
+      }
+      .card {
+        background: rgba(10, 20, 40, 0.6);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+      .card:hover {
+        box-shadow: 0 0 15px 5px rgba(0, 170, 255, 0.3);
+        border-color: rgba(0, 170, 255, 0.5);
+      }
+      .form-input {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        background-color: #111827;
+        border: 1px solid #374151;
+        border-radius: 0.5rem;
+        color: white;
+      }
+      .form-input::placeholder {
+        color: #6b7280;
+      }
+      .form-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px #00aaff;
+      }
+      /* Chat bubble styles */
+      .chat-bubble {
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        max-width: 20rem;
+        word-break: break-words;
+      }
+      @media (min-width: 768px) {
+        .chat-bubble {
+          max-width: 28rem;
+        }
+      }
+      .chat-bubble-user {
+        background-color: #00aaff;
+        color: white;
+        border-bottom-right-radius: 0;
+        margin-left: auto;
+      }
+      .chat-bubble-ai {
+        background-color: #374151;
+        color: white;
+        border-bottom-left-radius: 0;
+        margin-right: auto;
+      }
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0e1a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4a5568;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #718096;
+      }
+
+      /* Modal styles */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+      }
+      .modal-content {
+        background-color: #0f172a;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid #374151;
+        max-width: 28rem;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideIn 0.5s ease-out forwards;
+      }
+      @media (min-width: 768px) {
+        .modal-content {
+          max-width: 42rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header -->
+    <header
+      class="glassmorphic sticky top-0 z-40 w-full border-b border-gray-800"
+    >
+      <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <!-- Logo -->
+              <span class="text-2xl font-bold text-white">
+                The <span class="text-brand-blue">ChitraHarsha</span>VPK
+              </span>
+              <span class="block text-xs font-light text-brand-green -mt-1"
+                >Jalamārga</span
+              >
+            </div>
+            <div class="hidden md:block">
+              <div class="ml-10 flex items-baseline space-x-4">
+                <a href="#home" class="nav-link bg-gray-900 text-white">Home</a>
+                <a href="#tools" class="nav-link">Innovative Tools</a>
+                <a href="#green-tech" class="nav-link">Green Resources</a>
+                <a href="#ai-analyst" class="nav-link">AI Analyst</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+              </div>
+            </div>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-4 flex items-center md:ml-6 space-x-3">
+              <button
+                id="registerBtn"
+                class="btn bg-brand-green hover:bg-green-600 shadow-md hover:shadow-glow-green"
+              >
+                Register
+              </button>
+              <button id="loginBtn" class="btn btn-secondary">Login</button>
+              <span
+                class="inline-flex items-center rounded-md bg-gray-700 px-2 py-1 text-xs font-medium text-brand-green ring-1 ring-inset ring-green-600/20"
+              >
+                Made in India
+              </span>
+            </div>
+          </div>
+          <!-- Mobile menu button -->
+          <div class="-mr-2 flex md:hidden">
+            <button
+              id="mobileMenuBtn"
+              class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+            >
+              <span class="sr-only">Open main menu</span>
+              <lucide-icon name="Menu" class="block h-6 w-6"></lucide-icon>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <!-- Mobile menu, show/hide based on menu state. -->
+      <div id="mobileMenu" class="md:hidden hidden border-t border-gray-700">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a href="#home" class="block nav-link bg-gray-900 text-white">Home</a>
+          <a href="#tools" class="block nav-link">Innovative Tools</a>
+          <a href="#green-tech" class="block nav-link">Green Resources</a>
+          <a href="#ai-analyst" class="block nav-link">AI Analyst</a>
+          <a href="#pricing" class="block nav-link">Pricing</a>
+        </div>
+        <div class="pt-4 pb-3 border-t border-gray-700">
+          <div class="flex flex-col items-start px-5 space-y-3">
+            <button
+              id="registerBtnMobile"
+              class="w-full text-left btn bg-brand-green hover:bg-green-600 shadow-md hover:shadow-glow-green"
+            >
+              Register
+            </button>
+            <button
+              id="loginBtnMobile"
+              class="w-full text-left btn btn-secondary"
+            >
+              Login
+            </button>
+            <span
+              class="inline-flex items-center rounded-md bg-gray-700 px-2 py-1 text-xs font-medium text-brand-green ring-1 ring-inset ring-green-600/20"
+            >
+              Made in India
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <div
+        id="home"
+        class="relative pt-16 pb-20 md:pt-24 md:pb-32 overflow-hidden"
+      >
+        <!-- Background glow -->
+        <div
+          class="absolute top-0 left-1/4 w-1/2 h-1/2 bg-brand-blue rounded-full filter blur-[150px] opacity-20 animate-pulse-slow"
+        ></div>
+        <div
+          class="absolute bottom-0 right-1/4 w-1/2 h-1/2 bg-brand-green rounded-full filter blur-[150px] opacity-20 animate-pulse-slow animation-delay-2000"
+        ></div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center">
+            <h1
+              class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl"
+            >
+              <span class="block xl:inline"
+                >Innovating Water Exploration with</span
+              >
+              <span class="block text-brand-blue xl:inline"
+                >AI-Driven Green Tech</span
+              >
+            </h1>
+            <p
+              class="mt-3 max-w-md mx-auto text-base text-gray-300 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl"
+            >
+              Leveraging advanced AI/ML, NLP, and green resources to pioneer the
+              future of well boring and water exploration. Future-ready
+              solutions, commercially viable, and proudly Made in India.
+            </p>
+            <div
+              class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8"
+            >
+              <div class="rounded-md shadow">
+                <a
+                  href="#ai-analyst"
+                  class="w-full flex items-center justify-center btn btn-primary md:text-lg"
+                >
+                  Ask our AI Analyst
+                  <lucide-icon
+                    name="Sparkles"
+                    class="w-5 h-5 ml-2"
+                  ></lucide-icon>
+                </a>
+              </div>
+              <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                <a
+                  href="#tools"
+                  class="w-full flex items-center justify-center btn btn-secondary md:text-lg"
+                >
+                  Explore Tools
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW: About Section -->
+      <section id="about" class="py-16 sm:py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h2
+              class="text-base font-semibold text-brand-blue tracking-wide uppercase"
+            >
+              About Jalamārga
+            </h2>
+            <p class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+              Our Mission: Water Security for India
+            </p>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400">
+              "Jalamārga" (जलमार्ग) represents our "Made in India" commitment to
+              solving one of humanity's greatest challenges: water exploration.
+              We unite advanced AI, on-ground innovative tools, and green-tech
+              principles to build a commercially viable, future-ready platform
+              that adheres to all Indian government regulations, ensuring a
+              sustainable and water-secure future for all.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: Features (Security, AI, Cloud) Section -->
+      <section id="features" class="py-16 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+              Technology & Security Core
+            </h2>
+            <p class="mt-4 text-lg text-gray-400">
+              Built on a "future-ready" framework.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1: Cloud Database -->
+            <div class="card p-6 text-center">
+              <lucide-icon
+                name="Database"
+                class="w-12 h-12 mx-auto text-brand-blue mb-4"
+              ></lucide-icon>
+              <h3 class="text-xl font-semibold text-white mb-2">
+                Cloud Database Support
+              </h3>
+              <p class="text-gray-400">
+                Scalable, reliable, and secure data management for all user and
+                exploration data, forming the backbone of our AI models.
+              </p>
+            </div>
+            <!-- Feature 2: AI & NLP -->
+            <div class="card p-6 text-center">
+              <lucide-icon
+                name="BrainCircuit"
+                class="w-12 h-12 mx-auto text-brand-blue mb-4"
+              ></lucide-icon>
+              <h3 class="text-xl font-semibold text-white mb-2">
+                Advanced AI & NLP Models
+              </h3>
+              <p class="text-gray-400">
+                Our core strength. We utilize cutting-edge AI, ML, and NLP to
+                analyze geological data, predict water sources, and provide
+                actionable insights.
+              </p>
+            </div>
+            <!-- Feature 3: High-Level Security -->
+            <div class="card p-6 text-center">
+              <lucide-icon
+                name="ShieldCheck"
+                class="w-12 h-12 mx-auto text-brand-blue mb-4"
+              ></lucide-icon>
+              <h3 class="text-xl font-semibold text-white mb-2">
+                High-Level Security
+              </h3>
+              <p class="text-gray-400">
+                Implementing quantum-level security principles, blockchain
+                encryption, dark web monitoring, and active malware/phishing
+                protection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RE-ADDED: Innovative Tools Section -->
+      <section id="tools" class="py-16 sm:py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="lg:text-center">
+            <h2
+              class="text-base font-semibold text-brand-blue tracking-wide uppercase"
+            >
+              Innovative Tools
+            </h2>
+            <p
+              class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl"
+            >
+              AI-Powered Exploration Hardware
+            </p>
+            <p class="mt-4 max-w-2xl text-xl text-gray-400 lg:mx-auto">
+              Our platform integrates with next-generation tools, all powered by
+              our AI models for maximum efficiency.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <dl
+              class="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10"
+            >
+              <div class="relative card p-6">
+                <dt>
+                  <div
+                    class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-brand-blue text-white"
+                  >
+                    <lucide-icon
+                      name="RadioReceiver"
+                      class="h-6 w-6"
+                    ></lucide-icon>
+                  </div>
+                  <p class="ml-16 text-lg leading-6 font-medium text-white">
+                    AI Seismic Scanners
+                  </p>
+                </dt>
+                <dd class="mt-2 ml-16 text-base text-gray-400">
+                  Real-time seismic data analysis using NLP and ML to identify
+                  potential aquifer structures deep underground.
+                </dd>
+              </div>
+              <div class="relative card p-6">
+                <dt>
+                  <div
+                    class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-brand-blue text-white"
+                  >
+                    <lucide-icon name="Droplet" class="h-6 w-6"></lucide-icon>
+                  </div>
+                  <p class="ml-16 text-lg leading-6 font-medium text-white">
+                    Smart Water Quality Drones
+                  </p>
+                </dt>
+                <dd class="mt-2 ml-16 text-base text-gray-400">
+                  Autonomous drones that collect water samples, with on-board AI
+                  analyzing quality against Indian government standards
+                  instantly.
+                </dd>
+              </div>
+              <div class="relative card p-6">
+                <dt>
+                  <div
+                    class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-brand-blue text-white"
+                  >
+                    <lucide-icon name="Target" class="h-6 w-6"></lucide-icon>
+                  </div>
+                  <p class="ml-16 text-lg leading-6 font-medium text-white">
+                    Predictive Drill-Site Modeler
+                  </p>
+                </dt>
+                <dd class="mt-2 ml-16 text-base text-gray-400">
+                  Our AI models simulate drill success probability, reducing
+                  costs and environmental impact by optimizing drill locations.
+                </dd>
+              </div>
+              <div class="relative card p-6">
+                <dt>
+                  <div
+                    class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-brand-blue text-white"
+                  >
+                    <lucide-icon name="Settings" class="h-6 w-6"></lucide-icon>
+                  </div>
+                  <p class="ml-16 text-lg leading-6 font-medium text-white">
+                    Automated Boring Units (ABU)
+                  </p>
+                </dt>
+                <dd class="mt-2 ml-16 text-base text-gray-400">
+                  Robotic well boring tools that adjust depth and angle in
+                  real-time based on AI feedback, ensuring precision and safety.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- RE-ADDED: Green Resources Section -->
+      <section id="green-tech" class="py-16 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
+            <div>
+              <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                Committed to
+                <span class="text-brand-green">Green Resources</span>
+              </h2>
+              <p class="mt-3 max-w-3xl text-lg text-gray-400">
+                Our technology is designed with sustainability at its core. We
+                prioritize eco-friendly methods to ensure our water exploration
+                efforts protect the environment for future generations.
+              </p>
+              <div class="mt-8 space-y-4">
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <lucide-icon
+                      name="Leaf"
+                      class="h-6 w-6 text-brand-green"
+                    ></lucide-icon>
+                  </div>
+                  <div class="ml-3">
+                    <p class="text-lg font-medium text-white">
+                      Sustainable Power
+                    </p>
+                    <p class="text-base text-gray-400">
+                      Our field scanners and drones are powered by
+                      high-efficiency solar panels and battery storage.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <lucide-icon
+                      name="Recycle"
+                      class="h-6 w-6 text-brand-green"
+                    ></lucide-icon>
+                  </div>
+                  <div class="ml-3">
+                    <p class="text-lg font-medium text-white">
+                      Minimal Impact Drilling
+                    </p>
+                    <p class="text-base text-gray-400">
+                      AI-optimized drill paths mean less ground disturbance and
+                      faster, more efficient boring.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <lucide-icon
+                      name="ShieldCheck"
+                      class="h-6 w-6 text-brand-green"
+                    ></lucide-icon>
+                  </div>
+                  <div class="ml-3">
+                    <p class="text-lg font-medium text-white">
+                      Aquifer Protection
+                    </p>
+                    <p class="text-base text-gray-400">
+                      Our models help prevent over-extraction and protect the
+                      long-term health of groundwater sources.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 lg:mt-0" aria-hidden="true">
+              <img
+                class="relative mx-auto rounded-lg shadow-2xl shadow-green-900/50"
+                src="https://placehold.co/600x400/0a0e1a/00cc88?text=Green+Tech+Interface"
+                alt="Green Tech Dashboard"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RE-ADDED: AI Analyst Section (Gemini API) -->
+      <section id="ai-analyst" class="py-16 sm:py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+              AI Water & Tech Analyst
+            </h2>
+            <p class="mt-4 text-lg text-gray-400">
+              Ask our AI anything about water exploration, green tech, or Indian
+              regulations.
+            </p>
+          </div>
+          <div class="card max-w-3xl mx-auto">
+            <div id="chat-window" class="p-4 h-96 overflow-y-auto space-y-4">
+              <!-- Initial AI Message -->
+              <div class="flex justify-start">
+                <div class="chat-bubble chat-bubble-ai">
+                  <p class="font-semibold text-brand-green mb-1">AI Analyst</p>
+                  <p>
+                    Welcome! I am the Jalamārga AI Analyst. How can I assist you
+                    with your water exploration or green technology questions
+                    today? I am trained on the latest data and Indian government
+                    guidelines.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Loading Indicator -->
+            <div
+              id="ai-loading"
+              class="hidden p-4 flex justify-start space-x-2"
+            >
+              <div class="chat-bubble chat-bubble-ai">
+                <div class="flex items-center space-x-2">
+                  <div
+                    class="w-2 h-2 bg-brand-green rounded-full animate-pulse"
+                  ></div>
+                  <div
+                    class="w-2 h-2 bg-brand-green rounded-full animate-pulse"
+                    style="animation-delay: 200ms"
+                  ></div>
+                  <div
+                    class="w-2 h-2 bg-brand-green rounded-full animate-pulse"
+                    style="animation-delay: 400ms"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <!-- Input Area -->
+            <div class="p-4 border-t border-gray-700 flex items-center">
+              <input
+                id="chat-input"
+                type="text"
+                class="form-input"
+                placeholder="Ask about AI drill-site modeling..."
+              />
+              <button
+                id="chat-send-btn"
+                class="btn btn-primary ml-3 flex-shrink-0"
+              >
+                <lucide-icon name="Send" class="w-5 h-5"></lucide-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RE-ADDED: Pricing (Freemium Model) Section -->
+      <section id="pricing" class="py-16 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+              Freemium & Commercial Plans
+            </h2>
+            <p class="mt-4 text-lg text-gray-400">
+              Scalable plans for every need, from individual researchers to
+              large enterprises.
+            </p>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"
+          >
+            <!-- Free Plan -->
+            <div class="card flex flex-col">
+              <div class="p-6 flex-grow">
+                <h3 class="text-2xl font-semibold text-white">Freemium</h3>
+                <p class="mt-2 text-brand-green">Free Forever</p>
+                <p class="mt-4 text-gray-400">
+                  Basic access to our AI analyst and public water data maps.
+                </p>
+                <ul class="mt-6 space-y-2 text-gray-300">
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >AI Analyst (Basic)
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Public Data Access
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="X"
+                      class="w-5 h-5 text-gray-500 mr-2"
+                    ></lucide-icon
+                    >Predictive Modeling
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="X"
+                      class="w-5 h-5 text-gray-500 mr-2"
+                    ></lucide-icon
+                    >Hardware Integration
+                  </li>
+                </ul>
+              </div>
+              <div class="p-6 bg-gray-900/50">
+                <button id="paymentBtnFree" class="w-full btn btn-secondary">
+                  Get Started
+                </button>
+              </div>
+            </div>
+
+            <!-- Commercial Plan -->
+            <div
+              class="card flex flex-col ring-2 ring-brand-blue shadow-glow-blue"
+            >
+              <div class="p-6 flex-grow">
+                <div class="flex justify-between items-center">
+                  <h3 class="text-2xl font-semibold text-white">Commercial</h3>
+                  <span
+                    class="inline-flex items-center rounded-full bg-brand-blue/10 px-3 py-1 text-sm font-medium text-brand-blue"
+                    >Recommended</span
+                  >
+                </div>
+                <p class="mt-2 text-brand-blue">Contact Us for Pricing</p>
+                <p class="mt-4 text-gray-400">
+                  Full access to all AI models, hardware integration, and
+                  commercial support.
+                </p>
+                <ul class="mt-6 space-y-2 text-gray-300">
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >AI Analyst (Advanced)
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Predictive Modeling
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Hardware Integration
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Cloud Database API
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >24/7 Priority Support
+                  </li>
+                </ul>
+              </div>
+              <div class="p-6 bg-gray-900/50">
+                <button
+                  id="paymentBtnCommercial"
+                  class="w-full btn btn-primary"
+                >
+                  Contact Sales
+                </button>
+              </div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="card flex flex-col md:col-span-2 lg:col-span-1">
+              <div class="p-6 flex-grow">
+                <h3 class="text-2xl font-semibold text-white">Enterprise</h3>
+                <p class="mt-2 text-brand-green">Custom</p>
+                <p class="mt-4 text-gray-400">
+                  Dedicated models, private cloud, and full regulatory
+                  compliance support.
+                </p>
+                <ul class="mt-6 space-y-2 text-gray-300">
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >All Commercial Features+
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Custom-Trained AI Models
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Private Cloud Deployment
+                  </li>
+                  <li class="flex items-center">
+                    <lucide-icon
+                      name="Check"
+                      class="w-5 h-5 text-brand-green mr-2"
+                    ></lucide-icon
+                    >Full Compliance Reporting
+                  </li>
+                </ul>
+              </div>
+              <div class="p-6 bg-gray-900/50">
+                <button class="w-full btn btn-secondary">Talk to Us</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: FAQs Section -->
+      <section id="faqs" class="py-16 sm:py-24 bg-gray-900/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <details class="card p-6 group">
+              <summary
+                class="flex justify-between items-center cursor-pointer list-none"
+              >
+                <span class="text-lg font-medium text-white"
+                  >What is The ChitraHarshaVPK Ventures - Jalamārga?</span
+                >
+                <lucide-icon
+                  name="ChevronDown"
+                  class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform"
+                ></lucide-icon>
+              </summary>
+              <p class="text-gray-400 mt-4">
+                Jalamārga is a "Made in India" technology platform designed for
+                innovative well boring and water exploration. We use advanced
+                AI, ML, and NLP models, combined with green resources, to create
+                commercially viable solutions for water security.
+              </p>
+            </details>
+            <details class="card p-6 group">
+              <summary
+                class="flex justify-between items-center cursor-pointer list-none"
+              >
+                <span class="text-lg font-medium text-white"
+                  >How does the AI Analyst work?</span
+                >
+                <summary-icon
+                  class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform"
+                ></summary-icon>
+              </summary>
+              <p class="text-gray-400 mt-4">
+                Our AI Analyst is powered by advanced Large Language Models
+                (LLMs) and connected to the Google Search API. This allows it to
+                access the latest technical data, research, and regulatory
+                information. It is specifically programmed to provide hi-tech
+                insights relevant to water exploration and to adhere to Indian
+                government guidelines.
+              </p>
+            </details>
+            <details class="card p-6 group">
+              <summary
+                class="flex justify-between items-center cursor-pointer list-none"
+              >
+                <span class="text-lg font-medium text-white"
+                  >How is my data (Aadhaar, Bank Details) kept secure?</span
+                >
+                <lucide-icon
+                  name="ChevronDown"
+                  class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform"
+                ></lucide-icon>
+              </summary>
+              <p class="text-gray-400 mt-4">
+                We take security extremely seriously. All personal and financial
+                data is protected with multiple layers of security, including
+                end-to-end encryption, blockchain-based data ledgers for
+                integrity, and secure cloud database protocols. We actively
+                monitor for threats (dark web, malware, phishing) and our
+                systems are built to comply with India's data protection laws.
+              </p>
+            </details>
+            <details class="card p-6 group">
+              <summary
+                class="flex justify-between items-center cursor-pointer list-none"
+              >
+                <span class="text-lg font-medium text-white"
+                  >Is this platform compliant with Indian Government
+                  regulations?</span
+                >
+                <lucide-icon
+                  name="ChevronDown"
+                  class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform"
+                ></lucide-icon>
+              </summary>
+              <p class="text-gray-400 mt-4">
+                Yes. Compliance is a core design principle. Our platform, AI
+                models, and data handling procedures are built to follow all
+                relevant Indian government rules, acts, policies, and guidelines
+                for technology, data privacy, and environmental protection.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 border-t border-gray-800">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+          <div class="space-y-8 xl:col-span-1">
+            <span class="text-3xl font-bold text-white">
+              The <span class="text-brand-blue">ChitraHarsha</span>VPK
+            </span>
+            <p class="text-gray-400 text-base">
+              Pioneering AI-Driven Innovations in Water Exploration.
+            </p>
+            <div class="flex space-x-6">
+              <!-- Social links can be added here -->
+            </div>
+          </div>
+          <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+            <div class="md:grid md:grid-cols-2 md:gap-8">
+              <div>
+                <h3
+                  class="text-sm font-semibold text-gray-400 tracking-wider uppercase"
+                >
+                  Solutions
+                </h3>
+                <ul role="list" class="mt-4 space-y-4">
+                  <li>
+                    <a
+                      href="#tools"
+                      class="text-base text-gray-300 hover:text-white"
+                      >Innovative Tools</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#green-tech"
+                      class="text-base text-gray-300 hover:text-white"
+                      >Green Resources</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#ai-analyst"
+                      class="text-base text-gray-300 hover:text-white"
+                      >AI Analyst</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-12 md:mt-0">
+                <h3
+                  class="text-sm font-semibold text-gray-400 tracking-wider uppercase"
+                >
+                  Legal & Support
+                </h3>
+                <ul role="list" class="mt-4 space-y-4">
+                  <li>
+                    <a
+                      href="#faqs"
+                      class="text-base text-gray-300 hover:text-white"
+                      >FAQs</a
+                    >
+                  </li>
+                  <!-- Changed to buttons -->
+                  <li>
+                    <button
+                      id="privacyBtn"
+                      class="text-base text-gray-300 hover:text-white transition-all text-left"
+                    >
+                      Privacy Policy
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      id="termsBtn"
+                      class="text-base text-gray-300 hover:text-white transition-all text-left"
+                    >
+                      Terms & Conditions
+                    </button>
+                  </li>
+                  <li>
+                    <a href="#" class="text-base text-gray-300 hover:text-white"
+                      >Contact Us</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-gray-800 pt-8">
+          <p class="text-base text-gray-400 xl:text-center">
+            &copy; 2025 The ChitraHarshaVPK Ventures Pvt. Ltd. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modals -->
+
+    <!-- Registration Modal (Based on PDF) -->
+    <div id="registerModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">New User Registration</h2>
+          <button
+            id="closeRegisterModal"
+            class="text-gray-400 hover:text-white"
+          >
+            <lucide-icon name="X" class="w-6 h-6"></lucide-icon>
+          </button>
+        </div>
+        <p class="text-sm text-gray-400 mb-6">
+          Create your ChitraHarshaVPK Ventures account.
+        </p>
+        <form id="registerForm" class="space-y-4">
+          <!-- Job Role Category (as requested) -->
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Job Role Category</label
+            >
+            <select class="form-input">
+              <option>Select Department...</option>
+              <option>HR Department</option>
+              <option>Finance Department</option>
+              <option>Data Analyst Department</option>
+              <option>Data Scientist Department</option>
+              <option>Research & Development</option>
+              <option>Interior Designer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Username (Email/Mobile)</label
+            >
+            <input
+              type="text"
+              class="form-input"
+              placeholder="you@example.com"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Create Password (8+ chars)</label
+            >
+            <input type="password" class="form-input" placeholder="••••••••" />
+          </div>
+          <hr class="border-gray-700" />
+          <p class="text-lg font-semibold text-white">Profile & Address</p>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Address / Street</label
+            >
+            <input type="text" class="form-input" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >City</label
+              >
+              <input type="text" class="form-input" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >State</label
+              >
+              <input type="text" class="form-input" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Pin Code</label
+              >
+              <input type="text" class="form-input" />
+            </div>
+          </div>
+          <hr class="border-gray-700" />
+          <p class="text-lg font-semibold text-white">Verification</p>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >ID Proof (Aadhaar/PAN)</label
+            >
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Enter ID Number"
+            />
+          </div>
+          <p class="text-lg font-semibold text-white">Bank Account Details</p>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Account Number</label
+            >
+            <input type="text" class="form-input" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Bank Name</label
+              >
+              <input type="text" class="form-input" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >IFSC Code</label
+              >
+              <input type="text" class="form-input" />
+            </div>
+          </div>
+          <div class="pt-4">
+            <button type="submit" class="w-full btn btn-primary text-lg">
+              Register & Create Virtual ID
+            </button>
+            <p
+              id="registerMessage"
+              class="text-center text-green-400 mt-4 hidden"
+            ></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Login Modal (Mock) -->
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-content max-w-md">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">Company Login</h2>
+          <button id="closeLoginModal" class="text-gray-400 hover:text-white">
+            <lucide-icon name="X" class="w-6 h-6"></lucide-icon>
+          </button>
+        </div>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Username (Email/Mobile)</label
+            >
+            <input
+              type="text"
+              class="form-input"
+              value="admin@chitraharshavpk.com"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1"
+              >Password</label
+            >
+            <input type="password" class="form-input" value="••••••••••••" />
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex items-center text-sm text-gray-300">
+              <input
+                type="checkbox"
+                class="h-4 w-4 rounded border-gray-300 text-brand-blue focus:ring-brand-blue"
+              />
+              <span class="ml-2">Remember me</span>
+            </label>
+            <a href="#" class="text-sm text-brand-blue hover:underline"
+              >Forgot password?</a
+            >
+          </div>
+          <!-- Passkey (as requested) -->
+          <div>
+            <button
+              type="button"
+              class="w-full btn btn-secondary flex items-center justify-center"
+            >
+              <lucide-icon
+                name="Fingerprint"
+                class="w-5 h-5 mr-2"
+              ></lucide-icon>
+              Login with Passkey
+            </button>
+          </div>
+          <div class="pt-4">
+            <button type="submit" class="w-full btn btn-primary text-lg">
+              Login
+            </button>
+            <p
+              id="loginMessage"
+              class="text-center text-green-400 mt-4 hidden"
+            ></p>
+          </div>
+          <p class="text-center text-sm text-gray-500">
+            Or Login with Virtual ID Card
+          </p>
+          <!-- Other Logins (as requested) -->
+          <div class="flex flex-col space-y-2">
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Virtual ID Card Name"
+            />
+            <button type="button" class="w-full btn btn-secondary">
+              Login with Virtual ID
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Payment Modal (Mock) -->
+    <div id="paymentModal" class="modal hidden">
+      <div class="modal-content max-w-md">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">
+            Complete Your Transaction
+          </h2>
+          <button id="closePaymentModal" class="text-gray-400 hover:text-white">
+            <lucide-icon name="X" class="w-6 h-6"></lucide-icon>
+          </button>
+        </div>
+        <p class="text-gray-400 mb-6">Select your payment method.</p>
+        <div class="space-y-4">
+          <!-- ChitraHarsha VPK Pay (UPI) -->
+          <button
+            class="w-full p-4 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 transition-all flex items-center"
+          >
+            <img
+              src="https://placehold.co/40x40/0a0e1a/ffffff?text=VPK"
+              alt="VPK Pay"
+              class="rounded-full mr-4"
+            />
+            <div>
+              <p class="font-semibold text-white text-left">
+                The ChitraHarsha VPK Pay
+              </p>
+              <p class="text-sm text-gray-400 text-left">Pay with UPI (INR)</p>
+            </div>
+            <lucide-icon
+              name="ChevronRight"
+              class="w-5 h-5 text-gray-500 ml-auto"
+            ></lucide-icon>
+          </button>
+
+          <!-- Cryptocurrency Transaction -->
+          <button
+            class="w-full p-4 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 transition-all flex items-center"
+          >
+            <img
+              src="https://placehold.co/40x40/0a0e1a/f7931a?text=C"
+              alt="Crypto"
+              class="rounded-full mr-4"
+            />
+            <div>
+              <p class="font-semibold text-white text-left">Cryptocurrency</p>
+              <p class="text-sm text-gray-400 text-left">
+                Pay with CHC, BTC, ETH
+              </p>
+            </div>
+            <lucide-icon
+              name="ChevronRight"
+              class="w-5 h-5 text-gray-500 ml-auto"
+            ></lucide-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW: Privacy Policy Modal -->
+    <div id="privacyModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">Privacy Policy</h2>
+          <button id="closePrivacyModal" class="text-gray-400 hover:text-white">
+            <lucide-icon name="X" class="w-6 h-6"></lucide-icon>
+          </button>
+        </div>
+        <div
+          class="prose prose-invert prose-p:text-gray-400 prose-headings:text-white max-w-full"
+        >
+          <p>Last updated: 15 November 2025</p>
+          <p>
+            The ChitraHarshaVPK Ventures Pvt. Ltd. ("us", "we", or "our")
+            operates the Jalamārga platform (the "Service"). This page informs
+            you of our policies regarding the collection, use, and disclosure of
+            personal data when you use our Service and the choices you have
+            associated with that data.
+          </p>
+
+          <h3>Data Collection and Use</h3>
+          <p>
+            We collect several different types of information for various
+            purposes to provide and improve our Service to you.
+          </p>
+          <ul>
+            <li>
+              <strong>Personal Identifiable Information (PII):</strong> While
+              registering, we may ask you to provide us with certain personally
+              identifiable information, including but not limited to: Email
+              address, Mobile number, Address (State, City, Pin Code), ID Proof
+              (Aadhaar/PAN), and Bank Account Details.
+            </li>
+            <li>
+              <strong>Usage Data:</strong> We may also collect information on
+              how the Service is accessed and used ("Usage Data").
+            </li>
+          </ul>
+
+          <h3>Data Security</h3>
+          <p>
+            The security of your data is critical to us. We use state-of-the-art
+            security measures, including blockchain encryption, active threat
+            monitoring (malware, phishing, dark web), and secure cloud
+            infrastructure to protect your data. All practices adhere to the
+            Information Technology Act, 2000, and other relevant Indian
+            government guidelines.
+          </p>
+
+          <h3>Use of Data</h3>
+          <p>We use the collected data for various purposes:</p>
+          <ul>
+            <li>To provide and maintain the Service</li>
+            <li>To manage your registration and Virtual ID</li>
+            <li>To process payments via "The ChitraHarsha VPK Pay"</li>
+            <li>To provide job role matching and services</li>
+            <li>
+              To train our AI/ML models (using anonymized and aggregated data)
+            </li>
+            <li>To monitor the security and usage of our Service</li>
+            <li>To comply with legal obligations</li>
+          </ul>
+
+          <h3>Contact Us</h3>
+          <p>
+            If you have any questions about this Privacy Policy, please contact
+            us.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW: Terms & Conditions Modal -->
+    <div id="termsModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">Terms & Conditions</h2>
+          <button id="closeTermsModal" class="text-gray-400 hover:text-white">
+            <lucide-icon name="X" class="w-6 h-6"></lucide-icon>
+          </button>
+        </div>
+        <div
+          class="prose prose-invert prose-p:text-gray-400 prose-headings:text-white max-w-full"
+        >
+          <p>
+            Please read these Terms and Conditions ("Terms", "Terms and
+            Conditions") carefully before using the Jalamārga platform (the
+            "Service") operated by The ChitraHarshaVPK Ventures Pvt. Ltd. ("us",
+            "we", or "our").
+          </p>
+
+          <h3>Acceptance of Terms</h3>
+          <p>
+            By accessing or using the Service, you agree to be bound by these
+            Terms. If you disagree with any part of the terms, then you may not
+            access the Service.
+          </p>
+
+          <h3>Intellectual Property</h3>
+          <p>
+            The Service and its original content (excluding data provided by
+            users), features, and functionality are and will remain the
+            exclusive property of The ChitraHarshaVPK Ventures Pvt. Ltd. and its
+            licensors. The Service is protected by copyright, trademark, and
+            other laws of India. Our trademarks, including "The ChitraHarshaVPK
+            Ventures," "Jalamārga," and "ChitraHarsha Cryptocurrency (CHC)," may
+            not be used in connection with any product or service without our
+            prior written consent.
+          </p>
+
+          <h3>Commercial Use</h3>
+          <p>
+            The "Freemium" version of the Service is provided for personal,
+            non-commercial use. The "Commercial" and "Enterprise" plans grant
+            you a non-exclusive, non-transferable license to use the Service for
+            your internal business operations, subject to the terms of your
+            specific agreement.
+          </p>
+
+          <h3>Governing Law</h3>
+          <p>
+            These Terms shall be governed and construed in accordance with the
+            laws of India, without regard to its conflict of law provisions. Any
+            disputes will be subject to the exclusive jurisdiction of the courts
+            in India.
+          </p>
+
+          <h3>Changes</h3>
+          <p>
+            We reserve the right, at our sole discretion, to modify or replace
+            these Terms at any time. We will provide at least 30 days' notice
+            prior to any new terms taking effect.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Init Lucide Icons -->
+    <script>
+      // Wrap all script logic in DOMContentLoaded to ensure elements are loaded
+      document.addEventListener("DOMContentLoaded", (event) => {
+        // lucide-element automatically creates icons. No need to call createIcons().
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (mobileMenuBtn && mobileMenu) {
+          // Check if elements exist
+          mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            if (isHidden) {
+              mobileMenu.classList.remove("hidden");
+              mobileMenuBtn.innerHTML =
+                '<lucide-icon name="X" class="block h-6 w-6"></lucide-icon>';
+            } else {
+              mobileMenu.classList.add("hidden");
+              mobileMenuBtn.innerHTML =
+                '<lucide-icon name="Menu" class="block h-6 w-6"></lucide-icon>';
+            }
+            // lucide-element will automatically handle the new icon.
+          });
+        }
+
+        // --- Modal Toggle Logic ---
+        function setupModal(modalId, openBtnIds, closeBtnId) {
+          const modal = document.getElementById(modalId);
+          const closeBtn = document.getElementById(closeBtnId);
+
+          // Check if modal and close button exist before adding listeners
+          if (!modal || !closeBtn) {
+            // console.warn(`Modal components not found for: ${modalId}. Skipping setup.`);
+            return;
+          }
+
+          openBtnIds.forEach((btnId) => {
+            const openBtn = document.getElementById(btnId);
+            if (openBtn) {
+              // Check if open button exists
+              openBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                modal.classList.remove("hidden");
+              });
+            }
+          });
+
+          closeBtn.addEventListener("click", () => {
+            modal.classList.add("hidden");
+          });
+
+          // Close on outside click
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+              modal.classList.add("hidden");
+            }
+          });
+        }
+
+        // Setup Register Modal
+        setupModal(
+          "registerModal",
+          ["registerBtn", "registerBtnMobile"],
+          "closeRegisterModal"
+        );
+
+        // Setup Login Modal
+        setupModal(
+          "loginModal",
+          ["loginBtn", "loginBtnMobile"],
+          "closeLoginModal"
+        );
+
+        // Setup Payment Modal
+        setupModal(
+          "paymentModal",
+          ["paymentBtnFree", "paymentBtnCommercial"],
+          "closePaymentModal"
+        );
+
+        // NEW: Setup Legal Modals
+        setupModal("privacyModal", ["privacyBtn"], "closePrivacyModal");
+        setupModal("termsModal", ["termsBtn"], "closeTermsModal");
+
+        // --- Mock Form Handlers ---
+        const registerForm = document.getElementById("registerForm");
+        const registerMessage = document.getElementById("registerMessage");
+
+        if (registerForm && registerMessage) {
+          // Check if form elements exist
+          registerForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            registerMessage.textContent =
+              "Registration successful! Creating Virtual ID...";
+            registerMessage.classList.remove("hidden");
+            setTimeout(() => {
+              const registerModal = document.getElementById("registerModal");
+              if (registerModal) registerModal.classList.add("hidden");
+              registerMessage.classList.add("hidden");
+            }, 3000);
+          });
+        }
+
+        const loginForm = document.getElementById("loginForm");
+        const loginMessage = document.getElementById("loginMessage");
+
+        if (loginForm && loginMessage) {
+          // Check if form elements exist
+          loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            loginMessage.textContent =
+              "Login Successful! Redirecting to dashboard...";
+            loginMessage.classList.remove("hidden");
+            setTimeout(() => {
+              const loginModal = document.getElementById("loginModal");
+              if (loginModal) loginModal.classList.add("hidden");
+              loginMessage.classList.add("hidden");
+            }, 2000);
+          });
+        }
+
+        // --- AI Chatbot Logic ---
+        // RE-ADDING this logic as it was missing from the user's file
+        const chatWindow = document.getElementById("chat-window");
+        const chatInput = document.getElementById("chat-input");
+        const chatSendBtn = document.getElementById("chat-send-btn");
+        const aiLoading = document.getElementById("ai-loading");
+
+        // Only run chat logic if all chat elements exist
+        if (chatWindow && chatInput && chatSendBtn && aiLoading) {
+          const apiKey = ""; // API key will be automatically managed.
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+          const systemPrompt = `You are an expert AI analyst for 'The ChitraHarshaVPK Ventures - Jalamārga.' 
+          Your role is to provide hi-tech, innovative insights on well boring, water exploration, and green resource management.
+          You must adhere to Indian government guidelines and promote 'Made in India' solutions.
+          Be professional, technical, and future-ready in your responses.
+          Use the provided search results to ground your answers in the latest data and regulations.`;
+
+          const addMessageToChat = (message, sender) => {
+            const bubble = document.createElement("div");
+            bubble.classList.add("flex");
+
+            let content = "";
+            if (sender === "user") {
+              content = `<div class="chat-bubble chat-bubble-user">
+                            <p class="font-semibold mb-1">You</p>
+                            <p>${message}</p>
+                         </div>`;
+              bubble.classList.add("justify-end");
+            } else {
+              // A simple markdown-to-HTML converter
+              let htmlMessage = message
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // Bold
+                .replace(/\*(.*?)\*/g, "<em>$1</em>") // Italics
+                .replace(/\n/g, "<br>"); // Newlines
+
+              content = `<div class="chat-bubble chat-bubble-ai">
+                            <p class="font-semibold text-brand-green mb-1">AI Analyst</p>
+                            <p>${htmlMessage}</p>
+                         </div>`;
+              bubble.classList.add("justify-start");
+            }
+            bubble.innerHTML = content;
+            chatWindow.appendChild(bubble);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll
+          };
+
+          const handleChatSubmit = async () => {
+            const userQuery = chatInput.value.trim();
+            if (!userQuery) return;
+
+            addMessageToChat(userQuery, "user");
+            chatInput.value = "";
+            aiLoading.classList.remove("hidden");
+
+            try {
+              const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ google_search: {} }], // Use Google Search for latest tech/rules
+                systemInstruction: {
+                  parts: [{ text: systemPrompt }],
+                },
+              };
+
+              const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+              });
+
+              if (!response.ok) {
+                throw new Error(`API error: ${response.statusText}`);
+              }
+
+              const result = await response.json();
+              const candidate = result.candidates?.[0];
+
+              if (candidate && candidate.content?.parts?.[0]?.text) {
+                const aiResponse = candidate.content.parts[0].text;
+                addMessageToChat(aiResponse, "ai");
+              } else {
+                addMessageToChat(
+                  "Sorry, I encountered an issue processing your request. Please try again.",
+                  "ai"
+                );
+              }
+            } catch (error) {
+              console.error("AI Chat Error:", error);
+              addMessageToChat(
+                `Sorry, I'm having trouble connecting to my network. Error: ${error.message}`,
+                "ai"
+              );
+            } finally {
+              aiLoading.classList.add("hidden");
+            }
+          };
+
+          chatSendBtn.addEventListener("click", handleChatSubmit);
+          chatInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+              handleChatSubmit();
+            }
+          });
+        } // End of AI Chat logic check
+
+        // --- Mock Currency Monitor ---
+        const lastUpdated = document.getElementById("lastUpdated");
+        if (lastUpdated) {
+          // Check if element exists
+          lastUpdated.textContent = new Date().toLocaleTimeString();
+          setInterval(() => {
+            lastUpdated.textContent = new Date().toLocaleTimeString();
+          }, 60000); // Update every minute
+        }
+      });
+    </script>
+  </body>
+</html>
